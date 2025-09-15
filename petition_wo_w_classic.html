@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Petition: Make World of Warcraft Classic Free</title>
+  <meta name="description" content="Petition page to request that Blizzard make World of Warcraft Classic free to play." />
+  <style>
+    :root{--accent:#0b72d9;--bg:#f7f9fb;--card:#ffffff;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:var(--bg);color:#0f1724;margin:0}
+    .wrap{max-width:980px;margin:32px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    .logo{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:22px}
+    h1{margin:0;font-size:1.8rem}
+    .lead{color:var(--muted);margin-top:6px}
+    .grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(15,23,36,0.06)}
+    .petition-text p{margin-top:0.6rem;color:#111}
+    .petition-text ul{margin:10px 0 0 20px;color:#111}
+    form{display:grid;gap:10px}
+    input,textarea,select{padding:10px;border-radius:8px;border:1px solid #e6eef6;font-size:0.95rem}
+    button{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+    .small{font-size:0.9rem;color:var(--muted)}
+    .signatures{max-height:220px;overflow:auto;padding-top:8px}
+    .sig-item{padding:8px;border-bottom:1px dashed #eef2ff}
+    .count{font-weight:700;color:var(--accent)}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .share a{color:var(--accent);text-decoration:none}
+    @media(min-width:800px){.grid{grid-template-columns:1fr 380px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="logo">WoW</div>
+      <div>
+        <h1>Petition: Make <em>World of Warcraft Classic</em> Free</h1>
+        <div class="lead">Join players worldwide asking Blizzard to make WoW Classic free-to-play. Sign below to show your support.</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card petition-text" aria-labelledby="petition-heading">
+        <h2 id="petition-heading">Why we're asking</h2>
+        <p>This petition asks Blizzard Entertainment to make <strong>World of Warcraft Classic</strong> free-to-play. WoW Classic is a living piece of gaming history — making it freely accessible would:</p>
+        <ul>
+          <li>Preserve the game's community and culture by letting more players experience it.</li>
+          <li>Introduce new players to the franchise without a paywall.</li>
+          <li>Support longevity: a larger active playerbase benefits both the community and the game's ecosystem.</li>
+        </ul>
+        <p class="small">This page collects signatures to show community interest. It is an independent fan petition and is not affiliated with Blizzard Entertainment.</p>
+
+        <h3 style="margin-top:16px">Suggested message to Blizzard (example)</h3>
+        <p class="small">We respectfully request that Blizzard make World of Warcraft Classic available as a free-to-play experience, with optional paid expansions or cosmetic purchases. Thank you for considering ways to ensure Classic remains accessible and sustainable for players of all backgrounds.</p>
+
+        <div style="margin-top:14px" class="actions">
+          <div class="share">
+            <span class="small">Share:</span>
+            <a id="shareTwitter" href="#" target="_blank">Twitter</a> ·
+            <a id="shareReddit" href="#" target="_blank">Reddit</a> ·
+            <a id="shareLink" href="#">Copy link</a>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card" aria-labelledby="sign-heading">
+        <h2 id="sign-heading">Sign the petition</h2>
+        <p class="small">Your name and country will be shown publicly with your consent. Email addresses are used only for validation and will not be published.</p>
+
+        <form id="petitionForm" autocomplete="off">
+          <label>
+            Full name *
+            <input type="text" id="name" required placeholder="Jane Doe">
+          </label>
+          <label>
+            Email *
+            <input type="email" id="email" required placeholder="you@example.com">
+          </label>
+          <label>
+            Country
+            <input type="text" id="country" placeholder="e.g. Hungary">
+          </label>
+          <label>
+            Message (optional)
+            <textarea id="message" rows="3" placeholder="Why do you support this petition?"></textarea>
+          </label>
+          <label style="display:flex;gap:8px;align-items:center">
+            <input type="checkbox" id="publish" checked>
+            <span class="small">I agree that my name and country can be publicly displayed.</span>
+          </label>
+
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit">Sign petition</button>
+            <div id="formStatus" class="small" aria-live="polite"></div>
+          </div>
+        </form>
+
+        <div style="margin-top:14px">
+          <div class="small">Signatures: <span id="sigCount" class="count">0</span></div>
+          <div class="signatures" id="signaturesList" aria-live="polite"></div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button id="downloadCsv" class="small">Download CSV</button>
+          <button id="clearLocal" class="small">Clear local signatures</button>
+        </div>
+      </aside>
+    </div>
+
+    <section style="margin-top:18px" class="card">
+      <h3>How to use this page</h3>
+      <ol>
+        <li>Visitors sign the petition using the form; signatures are stored locally in your browser by default.</li>
+        <li>If you want to collect signatures centrally, connect the form to a server or a 3rd-party form endpoint (examples below).</li>
+        <li>Use the <strong>Download CSV</strong> button to export collected signatures and send them to Blizzard or publish them as evidence of support.</li>
+      </ol>
+      <p class="small">Suggestions to go live: connect to Formspree, Netlify Forms, Google Forms, or your own backend endpoint. For public campaigns, consider adding spam protection (reCAPTCHA) and email verification.</p>
+    </section>
+
+    <footer style="margin-top:18px;color:var(--muted);font-size:0.9rem">
+      <div>Created by fans — not affiliated with Blizzard Entertainment. © <span id="year"></span></div>
+    </footer>
+  </main>
+
+  <script>
+    // Basic client-side signature store (localStorage)
+    const STORAGE_KEY = 'wow_classic_petition_signatures_v1';
+    const form = document.getElementById('petitionForm');
+    const status = document.getElementById('formStatus');
+    const sigList = document.getElementById('signaturesList');
+    const sigCount = document.getElementById('sigCount');
+
+    function loadSigs(){
+      try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }catch(e){ return []; }
+    }
+    function saveSigs(arr){ localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); }
+    function render(){
+      const arr = loadSigs();
+      sigCount.textContent = arr.length;
+      sigList.innerHTML = '';
+      arr.slice().reverse().forEach(s => {
+        const div = document.createElement('div'); div.className='sig-item';
+        const name = document.createElement('div'); name.textContent = s.name + (s.country ? ' — ' + s.country : ''); name.style.fontWeight='600';
+        const msg = document.createElement('div'); msg.textContent = s.message || ''; msg.className='small';
+        const when = document.createElement('div'); when.textContent = new Date(s.ts).toLocaleString(); when.className='small'; when.style.opacity='0.7';
+        div.appendChild(name); if(s.message) div.appendChild(msg); div.appendChild(when);
+        sigList.appendChild(div);
+      });
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const country = document.getElementById('country').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const publish = document.getElementById('publish').checked;
+      if(!name || !email){ status.textContent='Name and email are required.'; return; }
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ status.textContent='Please enter a valid email.'; return; }
+
+      // Save locally and avoid duplicate emails
+      let arr = loadSigs();
+      if(arr.some(s=>s.email === email)){
+        status.textContent = 'This email has already signed.'; return;
+      }
+      const sig = {name: publish ? name : 'Anonymous', email, country, message, ts: Date.now()};
+      arr.push(sig); saveSigs(arr); render();
+
+      status.textContent = 'Thank you — your signature has been recorded.';
+      form.reset();
+      setTimeout(()=> status.textContent = '', 3000);
+
+      // Optional: if you have a backend endpoint, send data there via fetch()
+      // fetch('/api/sign', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sig)}).catch(()=>{});
+    });
+
+    document.getElementById('downloadCsv').addEventListener('click', function(){
+      const arr = loadSigs();
+      if(arr.length === 0){ alert('No signatures to download'); return; }
+      const rows = [['name','email','country','message','timestamp']].concat(arr.map(s=>[s.name,s.email,s.country,(s.message||'').replace(/\n/g,' '),new Date(s.ts).toISOString()]));
+      const csv = rows.map(r => r.map(cell => '"'+String(cell).replace(/"/g,'""')+'"').join(',')).join('\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'wow_classic_petition_signatures.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('clearLocal').addEventListener('click', function(){
+      if(confirm('Remove all locally stored signatures? This cannot be undone.')){ localStorage.removeItem(STORAGE_KEY); render(); }
+    });
+
+    // Sharing links
+    const pageUrl = location.href;
+    document.getElementById('shareTwitter').href = 'https://twitter.com/intent/tweet?text='+encodeURIComponent('Sign the petition to make World of Warcraft Classic free:')+'&url='+encodeURIComponent(pageUrl);
+    document.getElementById('shareReddit').href = 'https://www.reddit.com/submit?title='+encodeURIComponent('Petition: Make WoW Classic free')+'&url='+encodeURIComponent(pageUrl);
+    document.getElementById('shareLink').addEventListener('click', function(e){ e.preventDefault(); navigator.clipboard && navigator.clipboard.writeText(pageUrl).then(()=>alert('Link copied to clipboard')); });
+
+    // Init
+    render();
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
